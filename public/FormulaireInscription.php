@@ -8,10 +8,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $prenom = trim($_POST["prenom"]);
         $mdp = trim($_POST["mdp"]);
         $hash = password_hash($mdp, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO compte (nom, prenom, email, mot_de_passe) VALUES ('".$nom."', '".$prenom."', '".$email."', '".$hash."')";
-        $pdo->query($sql);
-
+        $sql = "INSERT INTO compte (nom, prenom, email, mot_de_passe) VALUES (:nom, :prenom, :email, :mot_de_passe)";
+        $requete = $pdo->prepare($sql);
+        $requete->execute([
+                "email" => $email,
+                "nom" => $nom,
+                "prenom" => $prenom,
+                "mot_de_passe" => $hash]);
+        $requete = $pdo->query($sql);
         echo "Inscription réussie !";
+        header('Location: FormulaireConnexion.php',true,302);
+        exit();
     } else {
         echo "Les mots de passe ne correspondent pas, veuillez reesseyer";
     }
