@@ -2,6 +2,8 @@
 $titrePage = 'Accueil';
 require __DIR__ . '/../src/inclusions/entete.php';
 ?>
+<header><a href="FormulaireInscription.html">Inscription</a>
+<a href="FormulaireConnexion.html"</a>Connexion</header>
 <main class="container py-5">
     <section class="hero">
         <p class="eyebrow">VIE DU CAMPUS</p>
