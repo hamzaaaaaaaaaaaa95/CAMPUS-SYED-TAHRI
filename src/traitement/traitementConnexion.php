@@ -11,7 +11,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $compte = $requete->fetch(PDO::FETCH_ASSOC);
     if(!empty($compte) && password_verify($mdp, $compte["mot_de_passe"])){
         session_start();
+        $_SESSION['id'] = $compte["id_compte"];
+        $_SESSION['nom'] = $compte["nom"];
+        $_SESSION['prenom'] = $compte["prenom"];
+        header('Location: ../../public/index.php',true,302);
         echo "Connexion réussie, bienvenue ".htmlspecialchars($compte["prenom"], ENT_QUOTES, "UTF-8")." !";
+        exit;
     } else {
         echo "E-mail ou mot de passe incorrect";
     }

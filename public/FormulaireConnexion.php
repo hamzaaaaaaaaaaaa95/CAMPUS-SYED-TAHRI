@@ -13,5 +13,6 @@
     <input type="password" name="mdp" id="mdp">
     <button type="submit">Se Connecter</button>
 </form>
+<a href="FormulaireInscription.php">Vous n'aviez pas de compte ?</a>
 </body>
 </html>

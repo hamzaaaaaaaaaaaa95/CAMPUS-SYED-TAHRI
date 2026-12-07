@@ -2,8 +2,13 @@
 $titrePage = 'Accueil';
 require __DIR__ . '/../src/inclusions/entete.php';
 ?>
-<header><a href="FormulaireInscription.html">Inscription</a>
-<a href="FormulaireConnexion.html"</a>Connexion</header>
+<header>
+    <?php if(isset($_SESSION["id"])){ ?>
+        <a href="deconnexion.php">Deconnecter</a>
+    <?php }else {?>
+    <a href="FormulaireConnexion.php">Connexion</a>
+    <?php } ?>
+</header>
 <main class="container py-5">
     <section class="hero">
         <p class="eyebrow">VIE DU CAMPUS</p>
