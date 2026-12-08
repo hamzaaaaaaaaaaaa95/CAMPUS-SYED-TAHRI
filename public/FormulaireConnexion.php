@@ -14,5 +14,7 @@
     <button type="submit">Se Connecter</button>
 </form>
 <a href="FormulaireInscription.php">Vous n'aviez pas de compte ?</a>
+<?php echo "<br>" ?>
+<a href="FormulaireMdpOublier.php">Mot de passe Oublier ?</a>
 </body>
 </html>

@@ -6,8 +6,13 @@ require __DIR__ . '/../src/inclusions/entete.php';
     <?php if(isset($_SESSION["id"])){ ?>
         <a href="deconnexion.php">Deconnecter</a>
     <?php }else {?>
-    <a href="FormulaireConnexion.php">Connexion</a>
-    <?php } ?>
+        <a href="FormulaireConnexion.php">Connexion</a>
+    <?php }
+    if(isset($_SESSION["id"])) {
+        session_start();
+        echo "Bonjour" . $_SESSION["nom"] . " " . $_SESSION["prenom"] . "et bienvenue";
+    }
+    ?>
 </header>
 <main class="container py-5">
     <section class="hero">

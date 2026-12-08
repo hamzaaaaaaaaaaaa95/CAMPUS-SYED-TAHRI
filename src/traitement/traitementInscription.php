@@ -10,7 +10,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $compte = $requete->fetch(PDO::FETCH_ASSOC);
         if (!empty($compte)) {
             $existanceDuCompte = true;
-            echo "Le compte existe déjà";
+            echo "Le compte existe déjà, Veuillez vous connecter !";
         }else{
             $existanceDuCompte = false;
         }
