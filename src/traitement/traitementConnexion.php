@@ -15,7 +15,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['nom'] = $compte["nom"];
         $_SESSION['prenom'] = $compte["prenom"];
         header('Location: ../../public/index.php',true,302);
-        echo "Connexion réussie, bienvenue ".htmlspecialchars($compte["prenom"], ENT_QUOTES, "UTF-8")." !";
         exit;
     } else {
         echo "E-mail ou mot de passe incorrect";

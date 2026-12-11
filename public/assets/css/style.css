@@ -9,3 +9,17 @@ body { background: #f6f8fc; color: #17243d; }
 .catalogue .card-body { padding: 1.25rem; }
 .catalogue article { margin-bottom: .75rem; }
 .site-footer { padding-block: 1.25rem; color: #4e5f79; border-top: 1px solid #dce4ef; }
+header a {
+    color: #4a7bd0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header a:hover {
+    color: #3a64b0;
+    text-decoration: underline;
+}
+
+header a:active {
+    color: #2a4a8a;
+}

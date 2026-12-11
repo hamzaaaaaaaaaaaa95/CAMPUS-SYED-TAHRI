@@ -10,11 +10,15 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         if (empty($compte)) {
             echo "Le compte n'existe pas, Veuillez ressaye !";
         } else {
+            session_start();
+            $_SESSION['Oemail'] = $_POST['email'];
             header('Location:OublierMDP.php', true, 302);
+            exit;
         }
     }
 }
 ?>
+<link rel="stylesheet" href="assets/css/inscrire.css">
 <form method="post">
     <label for="email">Email </label>
     <input type="email" name="email" id="email">

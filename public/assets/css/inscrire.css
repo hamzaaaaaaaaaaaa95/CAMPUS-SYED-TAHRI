@@ -1,0 +1,92 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+form {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* on enlève les <br> pour gérer l'espacement avec le CSS */
+form br {
+    display: none;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #4a7bd0;
+    box-shadow: 0 0 0 3px rgba(74, 123, 208, 0.2);
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background-color: #4a7bd0;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #3a64b0;
+}
+a {
+    display: block;
+    width: fit-content;
+    margin: 20px auto 0;
+    color: #4a7bd0;
+    text-decoration: none;
+    font-weight: bold;
+}
+a:hover {
+    color: #3a64b0;
+    text-decoration: underline;
+}
+
+a:active {
+    color: #2a4a8a;
+}
+
+.erreur {
+    color: #b71c1c;
+    font-weight: bold;
+    background-color: #fdecea;
+    border: 1px solid #f5c2c0;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 15px;
+    text-align: center;
+}
+
