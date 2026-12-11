@@ -33,3 +33,14 @@ ALTER TABLE activite
     ADD CONSTRAINT `fk_activite_compte` foreign key  (ref_compte) references compte (id_compte);
 ALTER TABLE compte
     ADD CONSTRAINT fk_compte_question FOREIGN KEY (ref_question) REFERENCES question(id_question);
+
+INSERT INTO categorie (nom) VALUES
+                                ('Jeu vidéo'),
+                                ('Sport'),
+                                ('Rencontre'),
+                                ('Info');
+
+UPDATE activite SET ref_categorie = 4 WHERE id = 1;
+UPDATE activite SET ref_categorie = 1 WHERE id = 2;
+UPDATE activite SET ref_categorie = 3 WHERE id = 3;
+UPDATE activite SET ref_categorie = 2 WHERE id = 4;
