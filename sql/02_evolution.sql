@@ -34,11 +34,10 @@ ALTER TABLE activite
 ALTER TABLE compte
     ADD CONSTRAINT fk_compte_question FOREIGN KEY (ref_question) REFERENCES question(id_question);
 
-INSERT INTO categorie (nom) VALUES
-                                ('Jeu vidéo'),
-                                ('Sport'),
-                                ('Rencontre'),
-                                ('Info');
+INSERT INTO categorie (nom) VALUES('Jeu vidéo'),
+                                  ('Sport'),
+                                  ('Rencontre'),
+                                  ('Info');
 
 UPDATE activite SET ref_categorie = 4 WHERE id = 1;
 UPDATE activite SET ref_categorie = 1 WHERE id = 2;
