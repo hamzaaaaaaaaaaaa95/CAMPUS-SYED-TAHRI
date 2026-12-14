@@ -10,9 +10,10 @@ session_start();
         <a href="FormulaireConnexion.php" class="btn btn-primary">Connexion</a>
     <?php }
     if(isset($_SESSION["id"])) {
-        echo "Bonjour" . $_SESSION["nom"] . " " . $_SESSION["prenom"] . " et bienvenue sur le campus";
+        echo "Bonjour" . $_SESSION["nom"] . " " . $_SESSION["prenom"];
     }
     ?>
+    <a href="mes-inscriptions.php">Mes inscriptions</a>
 </header>
 <main class="container py-5">
     <section class="hero">
