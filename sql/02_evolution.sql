@@ -24,9 +24,11 @@ CREATE TABLE IF NOT EXISTS compte (
 
 CREATE TABLE IF NOT EXISTS question (
     id_question INT UNSIGNED AUTO_INCREMENT,
-    question VARHAR(200) NOT NULL,
+    question VARCHAR(200) NOT NULL,
     PRIMARY KEY(id_question)
 )ENGINE=InnoDB;
+
+
 
 ALTER TABLE activite
     ADD CONSTRAINT `fk_activite_categorie` foreign key  (ref_categorie) references categorie (id_categorie),
