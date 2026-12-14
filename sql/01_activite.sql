@@ -8,8 +8,8 @@ CREATE TABLE IF NOT EXISTS activite (
     date_activite DATETIME NOT NULL,
     lieu VARCHAR(120) NOT NULL,
     capacite INT UNSIGNED NOT NULL,
-    ref_categorie INT NOT NULL,
-    ref_compte INT NOT NULL,
+    ref_categorie INT,
+    ref_compte INT,
     PRIMARY KEY(id)
     ) ENGINE=InnoDB;
 
