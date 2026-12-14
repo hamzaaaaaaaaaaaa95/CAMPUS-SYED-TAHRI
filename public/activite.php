@@ -37,7 +37,7 @@ if (($_SESSION['connected'] ?? false) === true) {
         <p>Lieu : <?= htmlspecialchars($activite['lieu'], ENT_QUOTES, 'UTF-8') ?></p>
         <p>Places restantes : <?= $placesRestantes ?> / <?= (int) $activite['capacite'] ?></p>
 
-        <?php if ($placesRestantes > 0 && !$annulee && !$passee) { ?>
+        <?php if ($placesRestantes > 0 && !$annulee && !$passee) {?>
             <form action="../src/traitement/traitementParticipation.php" method="post">
                 <input type="hidden" name="id_activite" value="<?= (int) $activite['id'] ?>">
                 <button type="submit">Confirmer l'inscription</button>
