@@ -52,12 +52,17 @@ CREATE TABLE inscription (
 -- Données
 INSERT INTO categorie (categorie) VALUES ('Jeu vidéo'), ('Sport'), ('Rencontre'), ('Info');
 
-INSERT INTO question (libelle) VALUES
-                                   ('Quel est le nom de votre premier animal de compagnie ?'),
-                                   ('Quel est le nom de jeune fille de votre mère ?'),
-                                   ('Dans quelle ville êtes-vous né(e) ?'),
-                                   ('Quel est le prénom de votre meilleur(e) ami(e) d''enfance ?'),
-                                   ('Quel était le nom de votre école primaire ?');
+INSERT INTO question (question) VALUES
+                                    ('Quel est le nom de votre premier animal de compagnie ?'),
+                                    ('Quel est le nom de jeune fille de votre mère ?'),
+                                    ('Dans quelle ville êtes-vous né(e) ?'),
+                                    ('Quel est le prénom de votre meilleur(e) ami(e) d''enfance ?'),
+                                    ('Quel était le nom de votre école primaire ?'),
+                                    ('Quel est le nom de votre professeur préféré ?'),
+                                    ('Quelle est votre destination de vacances préférée ?'),
+                                    ('Quel est le modèle de votre première voiture ou de votre premier vélo ?'),
+                                    ('Quel est votre plat préféré ?'),
+                                    ('Quel est le titre de votre film préféré ?');
 
 INSERT INTO activite (id, titre, description, date_activite, lieu, capacite, ref_categorie, ref_compte) VALUES
                                                                                                             (1, 'Atelier réparation', 'Diagnostiquez une panne simple.', TIMESTAMP(CURRENT_DATE + INTERVAL 7 DAY, '14:00:00'), 'Salle B12', 12, 4, 1),
