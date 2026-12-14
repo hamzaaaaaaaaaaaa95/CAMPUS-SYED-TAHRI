@@ -15,7 +15,7 @@ CREATE TABLE compte (
                         email VARCHAR(120) NOT NULL,
                         mot_de_passe VARCHAR(255) NOT NULL,
                         ref_question INT UNSIGNED NULL,
-                        reponse_question INT UNSIGNED NULL,
+                        reponse_question VARCHAR(255) NULL,
                         PRIMARY KEY (id_compte),
                         CONSTRAINT fk_compte_question FOREIGN KEY (ref_question) REFERENCES question (id_question)
 ) ENGINE=InnoDB;
@@ -63,6 +63,10 @@ INSERT INTO question (question) VALUES
                                     ('Quel est le modèle de votre première voiture ou de votre premier vélo ?'),
                                     ('Quel est votre plat préféré ?'),
                                     ('Quel est le titre de votre film préféré ?');
+
+-- Compte de test (doit exister avant les activités)
+INSERT INTO compte (id_compte, nom, prenom, email, mot_de_passe, ref_question, reponse_question)
+VALUES (1, 'Test', 'Compte', 'test@campus.fr', 'a_remplacer', NULL, NULL);
 
 INSERT INTO activite (id, titre, description, date_activite, lieu, capacite, ref_categorie, ref_compte) VALUES
                                                                                                             (1, 'Atelier réparation', 'Diagnostiquez une panne simple.', TIMESTAMP(CURRENT_DATE + INTERVAL 7 DAY, '14:00:00'), 'Salle B12', 12, 4, 1),
