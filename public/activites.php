@@ -110,7 +110,7 @@ if($connected === true){
                             <p><?= htmlspecialchars($activite['description'], ENT_QUOTES, 'UTF-8') ?></p>
                             <p class="mb-0"><strong><?= date('d/m/Y à H\hi', strtotime($activite['date_activite'])) ?></strong></p>
                             <p class="mb-0"><?= htmlspecialchars($activite['lieu'], ENT_QUOTES, 'UTF-8') ?> · <?= (int) $activite['capacite'] ?> places</p>
-                            <a href="">S'Inscrire</a>
+                            <a href="activite.php?id=<?= (int) $activite['id'] ?>" class="btn btn-primary btn-sm mt-2">S'inscrire</a>
                         </div>
                     </div>
                 </article>
