@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS activite (
     date_activite DATETIME NOT NULL,
     lieu VARCHAR(120) NOT NULL,
     capacite INT UNSIGNED NOT NULL,
-    ref_categorie INT NOT NULL,
+    ref_categorie INT,
     ref_compte INT NOT NULL,
     PRIMARY KEY(id)
     ) ENGINE=InnoDB;
@@ -20,4 +20,3 @@ INSERT INTO activite (id, titre, description, date_activite, lieu, capacite) VAL
                                                                                  (3, 'Rencontre avec des anciens', 'Échangez sur les métiers après le BTS.', TIMESTAMP(CURRENT_DATE + INTERVAL 15 DAY, '17:00:00'), 'Auditorium', 30),
                                                                                  (4, 'Tournoi du campus', 'Activité passée pour tester le filtre de dates.', TIMESTAMP(CURRENT_DATE - INTERVAL 2 DAY, '15:00:00'), 'Gymnase', 24)
     ON DUPLICATE KEY UPDATE id = activite.id;
-

@@ -1,47 +1,62 @@
-CREATE TABLE IF NOT EXISTS categorie (
-    id_categorie INT UNSIGNED AUTO_INCREMENT,
-    categorie VARCHAR(120) NOT NULL,
-    PRIMARY KEY(id_categorie)
-    ) ENGINE=InnoDB;
+DROP DATABASE IF EXISTS activite;
+CREATE DATABASE activite CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE activite;
 
-CREATE TABLE IF NOT EXISTS inscription (
-    ref_activite INT UNSIGNED,
-    ref_compte INT UNSIGNED,
-    date_operation date NOT NULL,
-    PRIMARY KEY(ref_activite,ref_compte)
-    ) ENGINE=InnoDB;
+CREATE TABLE question (
+                          id_question INT UNSIGNED AUTO_INCREMENT,
+                          question VARCHAR(200) NOT NULL,
+                          PRIMARY KEY (id_question)
+) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS compte (
-    id_compte INT UNSIGNED AUTO_INCREMENT,
-    nom VARCHAR(120) NOT NULL,
-    prenom VARCHAR(120) NOT NULL,
-    email VARCHAR(120) NOT NULL,
-    mot_de_passe VARCHAR(120)NOT NULL,
-    ref_question INT(11),
-    PRIMARY KEY(id_compte)
+CREATE TABLE compte (
+                        id_compte INT UNSIGNED AUTO_INCREMENT,
+                        nom VARCHAR(120) NOT NULL,
+                        prenom VARCHAR(120) NOT NULL,
+                        email VARCHAR(120) NOT NULL,
+                        mot_de_passe VARCHAR(255) NOT NULL,
+                        ref_question INT UNSIGNED NULL,
+                        PRIMARY KEY (id_compte),
+                        CONSTRAINT fk_compte_question FOREIGN KEY (ref_question) REFERENCES question (id_question)
+) ENGINE=InnoDB;
 
-    ) ENGINE=InnoDB;
+CREATE TABLE categorie (
+                           id_categorie INT UNSIGNED AUTO_INCREMENT,
+                           categorie VARCHAR(120) NOT NULL,
+                           PRIMARY KEY (id_categorie)
+) ENGINE=InnoDB;
 
-CREATE TABLE IF NOT EXISTS question (
-    id_question INT UNSIGNED AUTO_INCREMENT,
-    question VARCHAR(200) NOT NULL,
-    PRIMARY KEY(id_question)
-)ENGINE=InnoDB;
+CREATE TABLE activite (
+                          id INT UNSIGNED AUTO_INCREMENT,
+                          titre VARCHAR(120) NOT NULL,
+                          description TEXT NOT NULL,
+                          date_activite DATETIME NOT NULL,
+                          lieu VARCHAR(120) NOT NULL,
+                          capacite INT UNSIGNED NOT NULL,
+                          ref_categorie INT UNSIGNED NULL,
+                          ref_compte INT UNSIGNED NOT NULL,
+                          PRIMARY KEY (id),
+                          CONSTRAINT fk_activite_categorie FOREIGN KEY (ref_categorie) REFERENCES categorie (id_categorie),
+                          CONSTRAINT fk_activite_compte FOREIGN KEY (ref_compte) REFERENCES compte (id_compte)
+) ENGINE=InnoDB;
 
+CREATE TABLE inscription (
+                             ref_activite INT UNSIGNED,
+                             ref_compte INT UNSIGNED,
+                             date_operation DATE NOT NULL,
+                             PRIMARY KEY (ref_activite, ref_compte),
+                             CONSTRAINT fk_inscription_activite FOREIGN KEY (ref_activite) REFERENCES activite (id),
+                             CONSTRAINT fk_inscription_compte FOREIGN KEY (ref_compte) REFERENCES compte (id_compte)
+) ENGINE=InnoDB;
 
+-- Données
+INSERT INTO categorie (categorie) VALUES ('Jeu vidéo'), ('Sport'), ('Rencontre'), ('Info');
 
-ALTER TABLE activite
-    ADD CONSTRAINT `fk_activite_categorie` foreign key  (ref_categorie) references categorie (id_categorie),
-    ADD CONSTRAINT `fk_activite_compte` foreign key  (ref_compte) references compte (id_compte);
-ALTER TABLE compte
-    ADD CONSTRAINT fk_compte_question FOREIGN KEY (ref_question) REFERENCES question(id_question);
+-- Compte de test (remplace le mot de passe par un hash généré avec password_hash() en PHP)
+INSERT INTO compte (nom, prenom, email, mot_de_passe)
+VALUES ('Test', 'Admin', 'admin@campus.fr', 'a_remplacer_par_un_hash');
 
-INSERT INTO categorie (nom) VALUES('Jeu vidéo'),
-                                  ('Sport'),
-                                  ('Rencontre'),
-                                  ('Info');
-
-UPDATE activite SET ref_categorie = 4 WHERE id = 1;
-UPDATE activite SET ref_categorie = 1 WHERE id = 2;
-UPDATE activite SET ref_categorie = 3 WHERE id = 3;
-UPDATE activite SET ref_categorie = 2 WHERE id = 4;
+INSERT INTO activite (id, titre, description, date_activite, lieu, capacite, ref_categorie, ref_compte) VALUES
+                                                                                                            (1, 'Atelier réparation', 'Diagnostiquez une panne simple.', TIMESTAMP(CURRENT_DATE + INTERVAL 7 DAY, '14:00:00'), 'Salle B12', 12, 4, 1),
+                                                                                                            (2, 'Découverte du jeu vidéo', 'Créez un niveau jouable en équipe.', TIMESTAMP(CURRENT_DATE + INTERVAL 10 DAY, '16:30:00'), 'Salle informatique', 16, 1, 1),
+                                                                                                            (3, 'Rencontre avec des anciens', 'Échangez sur les métiers après le BTS.', TIMESTAMP(CURRENT_DATE + INTERVAL 15 DAY, '17:00:00'), 'Auditorium', 30, 3, 1),
+                                                                                                            (4, 'Tournoi du campus', 'Activité passée pour tester le filtre de dates.', TIMESTAMP(CURRENT_DATE - INTERVAL 2 DAY, '15:00:00'), 'Gymnase', 24, 2, 1);
