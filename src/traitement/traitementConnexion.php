@@ -11,9 +11,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $compte = $requete->fetch(PDO::FETCH_ASSOC);
     if(!empty($compte) && password_verify($mdp, $compte["mot_de_passe"])){
         session_start();
-        $_SESSION['id'] = $compte["id_compte"];//1
+        $_SESSION['id'] = $compte["id_compte"];
         $_SESSION['nom'] = $compte["nom"];
         $_SESSION['prenom'] = $compte["prenom"];
+        $_SESSION['email'] = $compte["email"];
+        $_SESSION['connected'] = true;
         header('Location: ../../public/index.php',true,302);
         exit;
     } else {
