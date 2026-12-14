@@ -15,6 +15,7 @@ CREATE TABLE compte (
                         email VARCHAR(120) NOT NULL,
                         mot_de_passe VARCHAR(255) NOT NULL,
                         ref_question INT UNSIGNED NULL,
+                        reponse_question INT UNSIGNED NULL,
                         PRIMARY KEY (id_compte),
                         CONSTRAINT fk_compte_question FOREIGN KEY (ref_question) REFERENCES question (id_question)
 ) ENGINE=InnoDB;
