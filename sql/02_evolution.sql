@@ -51,9 +51,12 @@ CREATE TABLE inscription (
 -- Données
 INSERT INTO categorie (categorie) VALUES ('Jeu vidéo'), ('Sport'), ('Rencontre'), ('Info');
 
--- Compte de test (remplace le mot de passe par un hash généré avec password_hash() en PHP)
-INSERT INTO compte (nom, prenom, email, mot_de_passe)
-VALUES ('Test', 'Admin', 'admin@campus.fr', 'a_remplacer_par_un_hash');
+INSERT INTO question (libelle) VALUES
+                                   ('Quel est le nom de votre premier animal de compagnie ?'),
+                                   ('Quel est le nom de jeune fille de votre mère ?'),
+                                   ('Dans quelle ville êtes-vous né(e) ?'),
+                                   ('Quel est le prénom de votre meilleur(e) ami(e) d''enfance ?'),
+                                   ('Quel était le nom de votre école primaire ?');
 
 INSERT INTO activite (id, titre, description, date_activite, lieu, capacite, ref_categorie, ref_compte) VALUES
                                                                                                             (1, 'Atelier réparation', 'Diagnostiquez une panne simple.', TIMESTAMP(CURRENT_DATE + INTERVAL 7 DAY, '14:00:00'), 'Salle B12', 12, 4, 1),
